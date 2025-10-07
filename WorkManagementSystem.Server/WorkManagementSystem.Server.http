@@ -1,0 +1,6 @@
+@WorkManagementSystem.Server_HostAddress = http://localhost:5108
+
+GET {{WorkManagementSystem.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

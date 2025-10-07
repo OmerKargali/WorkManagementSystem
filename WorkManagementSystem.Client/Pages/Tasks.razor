@@ -1,0 +1,43 @@
+@page "/tasks"
+@using WorkManagementSystem.Shared.Models
+@inject HttpClient Http
+
+<h3>Tasks</h3>
+
+@if (tasks == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Completion %</th>
+                <th>Assigned User</th>
+                <th>Project</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in tasks)
+            {
+                <tr>
+                    <td>@task.Title</td>
+                    <td>@task.CompletionPercentage</td>
+                    <td>@task.AssignedUser?.FullName</td>
+                    <td>@task.Project?.ProjectName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<TaskItem> tasks = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        tasks = await Http.GetFromJsonAsync<List<TaskItem>>("api/taskitems") ?? new List<TaskItem>();
+    }
+}
